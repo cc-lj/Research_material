@@ -6,10 +6,12 @@
 
 ## 推荐优先查看
 
-1. **正式汇报 PPT**：[`presentations/业界本体应用与平台调研汇报.pptx`](presentations/业界本体应用与平台调研汇报.pptx)
-2. **汇总报告 Word**：[`docs/业界本体应用与平台调研汇总报告.docx`](docs/业界本体应用与平台调研汇总报告.docx)
-3. **汇总报告 Markdown**：[`docs/业界本体应用与平台调研汇总报告.md`](docs/业界本体应用与平台调研汇总报告.md)
-4. **逐页汇报讲稿**：[`docs/业界本体应用与平台调研汇报_讲稿.md`](docs/业界本体应用与平台调研汇报_讲稿.md)
+1. **DTOntology 主导调研报告 Word**：[`docs/DTOntology为主的本体平台调研报告.docx`](docs/DTOntology为主的本体平台调研报告.docx)
+2. **DTOntology 主导调研报告 Markdown**：[`docs/DTOntology为主的本体平台调研报告.md`](docs/DTOntology为主的本体平台调研报告.md)
+3. **正式汇报 PPT**：[`presentations/业界本体应用与平台调研汇报.pptx`](presentations/业界本体应用与平台调研汇报.pptx)
+4. **汇总报告 Word**：[`docs/业界本体应用与平台调研汇总报告.docx`](docs/业界本体应用与平台调研汇总报告.docx)
+5. **汇总报告 Markdown**：[`docs/业界本体应用与平台调研汇总报告.md`](docs/业界本体应用与平台调研汇总报告.md)
+6. **逐页汇报讲稿**：[`docs/业界本体应用与平台调研汇报_讲稿.md`](docs/业界本体应用与平台调研汇报_讲稿.md)
 
 ## 仓库结构
 
@@ -27,6 +29,7 @@ Reseach_material/
 
 | 文件 | 内容 |
 |---|---|
+| `DTOntology为主的本体平台调研报告.md / .docx` | 以 DTOntology 为主线，覆盖功能、OSDK/OMCP/OpenAPI、Action、案例与运维适配，含 4 张专项图 |
 | `业界本体应用与平台调研汇总报告.md / .docx` | 最完整的汇总报告，覆盖全部调研问题，并含 4 张流程图 |
 | `业界本体应用与平台调研汇报_讲稿.md` | 19 页正式汇报 PPT 的逐页讲稿，附 3 分钟精简版 |
 | `DTOntology平台资料清单与调研报告.md` | DTOntology 可获取资料、功能、MCP、OpenAPI、案例与边界 |
@@ -46,6 +49,10 @@ Reseach_material/
 - `02-对外服务架构.png`：REST、SPARQL、GraphQL、SDK、MCP 共享统一运行内核。
 - `03-能力分工.png`：本体与 RAG、Memory、Skill、Tool/Action 的职责边界。
 - `04-建设路线.png`：P0 可查询可治理 → P1 可推理可执行 → P2 持续演进。
+- `dtontology/01-平台定位.png`：DTOntology 连接业务应用、本体平台与企业基础层。
+- `dtontology/02-开放服务架构.png`：DTOntology OSDK、OMCP、Open API 与统一安全治理。
+- `dtontology/03-Action闭环.png`：Action 预检、预演、审批、执行、恢复与回滚。
+- `dtontology/04-运维映射.png`：DTOntology 能力到运维对象、指标、规则、Action 与 PoC 的映射。
 
 ## 调研边界
 

@@ -222,7 +222,7 @@ def add_page_field(paragraph):
     run._r.extend([begin, instr, end])
 
 
-def configure_document(doc):
+def configure_document(doc, report_title="业界本体应用与平台调研汇总报告"):
     section = doc.sections[0]
     section.page_width = Cm(21)
     section.page_height = Cm(29.7)
@@ -251,7 +251,7 @@ def configure_document(doc):
         style.paragraph_format.space_after = Pt(7)
 
     header = section.header.paragraphs[0]
-    header.text = "业界本体应用与平台调研汇总报告"
+    header.text = report_title
     header.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     for run in header.runs:
         set_run_font(run, 8.5, color="6B7C93")
@@ -262,25 +262,31 @@ def configure_document(doc):
     r = footer.add_run("  —"); set_run_font(r, 9, color="6B7C93")
 
 
-def add_cover(doc):
+def add_cover(
+    doc,
+    main_title="业界本体应用与平台调研",
+    sub_title="汇总报告",
+    tagline="使用方式 · 平台功能 · 对外服务 · 应用现状 · 落地建议",
+    scope="调研对象：Palantir / TopQuadrant / Stardog / Graphwise / DTOntology",
+    method="调研方式：官方文档研究 + DTOntology 登录后只读调研",
+    report_date="报告日期：2026-12-02",
+):
     for _ in range(4):
         doc.add_paragraph()
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run("业界本体应用与平台调研"); set_run_font(r, 27, True, NAVY.replace("#", ""))
+    r = p.add_run(main_title); set_run_font(r, 27, True, NAVY.replace("#", ""))
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run("汇总报告"); set_run_font(r, 27, True, "139E95")
+    r = p.add_run(sub_title); set_run_font(r, 27, True, "139E95")
     doc.add_paragraph()
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run("使用方式 · 平台功能 · 对外服务 · 应用现状 · 落地建议")
+    r = p.add_run(tagline)
     set_run_font(r, 13, color="42546A")
     for _ in range(5):
         doc.add_paragraph()
-    for line in ["调研对象：Palantir / TopQuadrant / Stardog / Graphwise / DTOntology",
-                 "调研方式：官方文档研究 + DTOntology 登录后只读调研",
-                 "报告日期：2026-12-02"]:
+    for line in [scope, method, report_date]:
         p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         r = p.add_run(line); set_run_font(r, 10.5, color="6B7C93")
     doc.add_page_break()
@@ -297,15 +303,21 @@ def add_cover(doc):
     doc.add_page_break()
 
 
-def markdown_to_docx():
+def markdown_to_docx(
+    md_file=MD_FILE,
+    docx_file=DOCX_FILE,
+    report_title="业界本体应用与平台调研汇总报告",
+    subject="使用方式、平台功能、对外服务、应用现状与落地建议",
+    cover_options=None,
+):
     doc = Document()
-    configure_document(doc)
-    doc.core_properties.title = "业界本体应用与平台调研汇总报告"
-    doc.core_properties.subject = "使用方式、平台功能、对外服务、应用现状与落地建议"
+    configure_document(doc, report_title)
+    doc.core_properties.title = report_title
+    doc.core_properties.subject = subject
     doc.core_properties.author = "OpenCode"
-    add_cover(doc)
+    add_cover(doc, **(cover_options or {}))
 
-    lines = MD_FILE.read_text(encoding="utf-8").splitlines()
+    lines = md_file.read_text(encoding="utf-8").splitlines()
     # 封面已包含首屏标题与元数据，从首个分隔线后开始正文。
     start = next((i + 1 for i, line in enumerate(lines) if line.strip() == "---"), 0)
     lines = lines[start:]
@@ -414,9 +426,9 @@ def markdown_to_docx():
         add_inline(p, line.replace("  ", " "), size=10.5)
         i += 1
 
-    doc.save(DOCX_FILE)
-    print(f"Word: {DOCX_FILE}")
-    print(f"Size: {DOCX_FILE.stat().st_size} bytes")
+    doc.save(docx_file)
+    print(f"Word: {docx_file}")
+    print(f"Size: {docx_file.stat().st_size} bytes")
 
 
 if __name__ == "__main__":
