@@ -12,6 +12,8 @@
 4. **汇总报告 Word**：[`docs/业界本体应用与平台调研汇总报告.docx`](docs/业界本体应用与平台调研汇总报告.docx)
 5. **汇总报告 Markdown**：[`docs/业界本体应用与平台调研汇总报告.md`](docs/业界本体应用与平台调研汇总报告.md)
 6. **逐页汇报讲稿**：[`docs/业界本体应用与平台调研汇报_讲稿.md`](docs/业界本体应用与平台调研汇报_讲稿.md)
+7. **DTOntology 官方用户文档摘要**：[`docs/DTOntology官方用户文档摘要.md`](docs/DTOntology官方用户文档摘要.md)
+8. **本体对 Agent 的量化价值与案例**：[`docs/本体对Agent的量化价值与案例.md`](docs/本体对Agent的量化价值与案例.md)
 
 ## 仓库结构
 
@@ -32,6 +34,8 @@ Research_material/
 | `DTOntology为主的本体平台调研报告.md / .docx` | 以 DTOntology 为主线，覆盖功能、OSDK/OMCP/OpenAPI、Action、案例与运维适配，含 4 张专项图 |
 | `业界本体应用与平台调研汇总报告.md / .docx` | 最完整的汇总报告，覆盖全部调研问题，并含 4 张流程图 |
 | `业界本体应用与平台调研汇报_讲稿.md` | 19 页正式汇报 PPT 的逐页讲稿，附 3 分钟精简版 |
+| `DTOntology官方用户文档摘要.md / .docx` | 对官方用户文档 12 个章节的结构化摘要，包含家居零售配置案例、功能边界与文档口径问题 |
+| `本体对Agent的量化价值与案例.md / .docx` | 国内外量化实验与客户案例，新增蚂蚁、云器、数新、快手、网易智企等国内数据，并含反例与 PoC 指标 |
 | `DTOntology平台资料清单与调研报告.md` | DTOntology 可获取资料、功能、MCP、OpenAPI、案例与边界 |
 | `DTOntology平台调研补充.md` | DTOntology 登录后只读调研的补充记录 |
 
