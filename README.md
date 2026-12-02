@@ -16,7 +16,7 @@
 ## 仓库结构
 
 ```text
-Reseach_material/
+Research_material/
 ├── docs/             # 汇总报告、专项调研、汇报讲稿（Markdown / Word）
 ├── presentations/    # 正式汇报与专项分析 PPT，以及已生成的 PDF
 ├── diagrams/         # 业务闭环、能力分工、服务架构、建设路线图
